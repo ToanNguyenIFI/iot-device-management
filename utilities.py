@@ -32,18 +32,6 @@ DEFAULT_COMMANDS = [
         },
     },
     {
-        "name": "Handshake",
-        "payload": {
-            "action": "handshake",
-            "clientId": "your-client-id",
-            "token": "replace-me",
-            "capabilities": {
-                "sensors": ["temp", "humidity"],
-                "firmware": "1.0.0",
-            },
-        },
-    },
-    {
         "name": "HTTP POST sample",
         "payload": {
             "method": "POST",
@@ -55,6 +43,18 @@ DEFAULT_COMMANDS = [
                 "action": "status",
             },
             "timeout": 10,
+        },
+    },
+    {
+        "name": "Handshake",
+        "payload": {
+            "action": "handshake",
+            "clientId": "device-001",
+            "token": "replace-with-token",
+            "capabilities": {
+                "version": "1.0",
+                "features": ["telemetry", "commands"],
+            },
         },
     },
 ]

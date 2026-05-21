@@ -19,7 +19,7 @@ class AppUI:
         self.ws_url_var = tk.StringVar(value="ws://localhost:8765/ws")
         self.http_url_var = tk.StringVar(value="http://localhost:8765")
         self.auto_handshake_var = tk.BooleanVar(value=False)
-        self.client_id_var = tk.StringVar(value="")
+        self.client_id_var = tk.StringVar(value="device-001")
         self.token_var = tk.StringVar(value="")
 
         self.request_text = None
@@ -89,12 +89,7 @@ class AppUI:
         ttk.Label(frame, text="HTTP Base URL:").grid(row=1, column=0, sticky="w", padx=8, pady=6)
         ttk.Entry(frame, textvariable=self.http_url_var).grid(row=1, column=1, sticky="ew", padx=8, pady=6)
 
-        # Handshake controls
-        ttk.Checkbutton(
-            frame,
-            text="Send handshake on connect",
-            variable=self.auto_handshake_var,
-        ).grid(row=2, column=0, sticky="w", padx=8, pady=6, columnspan=2)
+        ttk.Checkbutton(frame, text="Send handshake on connect", variable=self.auto_handshake_var).grid(row=2, column=0, columnspan=2, sticky="ew", padx=8, pady=6)
 
         ttk.Label(frame, text="Client ID:").grid(row=3, column=0, sticky="w", padx=8, pady=6)
         ttk.Entry(frame, textvariable=self.client_id_var).grid(row=3, column=1, sticky="ew", padx=8, pady=6)
@@ -179,17 +174,12 @@ class AppUI:
     def _handle_ws_status_change(self, connected: bool) -> None:
         self.ws_connected = connected
         if connected and self.auto_handshake_var.get():
-            payload = {
+            handshake_payload = {
                 "action": "handshake",
                 "clientId": self.client_id_var.get(),
                 "token": self.token_var.get(),
-                "capabilities": {"sensors": ["temp", "humidity"], "firmware": "1.0.0"},
             }
-            try:
-                self.ws_manager.send_json(payload)
-                self.logger.log(f"Sent handshake: {json.dumps(payload)}")
-            except Exception as exc:
-                self.logger.log(f"Handshake send error: {exc}")
+            self.ws_manager.send_json(handshake_payload)
 
     def connect(self) -> None:
         self.ws_manager.connect(self.ws_url_var.get().strip())
