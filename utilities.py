@@ -32,6 +32,18 @@ DEFAULT_COMMANDS = [
         },
     },
     {
+        "name": "Handshake",
+        "payload": {
+            "action": "handshake",
+            "clientId": "your-client-id",
+            "token": "replace-me",
+            "capabilities": {
+                "sensors": ["temp", "humidity"],
+                "firmware": "1.0.0",
+            },
+        },
+    },
+    {
         "name": "HTTP POST sample",
         "payload": {
             "method": "POST",
